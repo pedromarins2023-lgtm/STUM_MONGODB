@@ -6,7 +6,7 @@ import {
 import { TestBed } from '@angular/core/testing';
 import { AuthSessionService } from './auth-session.service';
 
-describe('AuthSessionService password change', () => {
+describe('AuthSessionService', () => {
   let service: AuthSessionService;
   let httpController: HttpTestingController;
 
@@ -45,5 +45,35 @@ describe('AuthSessionService password change', () => {
       novaSenha: 'NovaSenhaSegura123',
     });
     request.flush(response);
+  });
+
+  it('registers new accounts through the local development API', () => {
+    service
+      .cadastrar('Teste', 'teste@example.com', 'SenhaSegura123')
+      .subscribe();
+
+    const registration = httpController.expectOne(
+      'http://localhost:3000/auth/register',
+    );
+    expect(registration.request.method).toBe('POST');
+    expect(registration.request.body).toEqual({
+      nome: 'Teste',
+      email: 'teste@example.com',
+      senha: 'SenhaSegura123',
+    });
+    registration.flush({});
+
+    const login = httpController.expectOne('http://localhost:3000/auth/login');
+    expect(login.request.method).toBe('POST');
+    login.flush({
+      user: {
+        id: 'user-id',
+        nome: 'Teste',
+        email: 'teste@example.com',
+        tipo: 'usuario',
+      },
+      accessToken: 'token',
+      expiresAt: Date.now() + 60_000,
+    });
   });
 });

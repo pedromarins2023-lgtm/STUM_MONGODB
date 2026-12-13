@@ -57,6 +57,54 @@ $ npm run test:e2e
 $ npm run test:cov
 ```
 
+## Recuperar o catálogo de jogos
+
+O catálogo publicado pode ser copiado para o banco indicado por `MONGODB_URI`.
+No PowerShell, dentro de `stum_backend`, primeiro confira a prévia:
+
+```powershell
+node --env-file=.env scripts/importar-catalogo.mjs
+```
+
+Para inserir apenas os jogos que ainda não existem:
+
+```powershell
+node --env-file=.env scripts/importar-catalogo.mjs --apply
+```
+
+O script preserva preços e edições dos jogos que já estão no banco. Ele copia
+os IDs da Steam junto com os dados do catálogo; o frontend usa esses IDs para
+buscar imagens e trailers na Steam. Não compartilhe nem versione o arquivo
+`.env`.
+
+## Ambientes local e publicado
+
+Em desenvolvimento (`ng serve`), o frontend envia as requisições para
+`http://localhost:3000`; o backend local usa a `MONGODB_URI` do `.env`. Para
+manter os cadastros somente no MongoDB local, essa URI deve apontar para
+`127.0.0.1`, não para o Atlas.
+
+A build de produção usa o backend do Render, cuja `MONGODB_URI` é configurada
+separadamente no serviço do Render. As contas ficam no banco apontado pelo
+backend que recebeu o cadastro. O cadastro público cria contas comuns, não
+administradores.
+
+## Migrar dados de `stum` para `stum_mongodb`
+
+Se o banco configurado em `.env` for `stum_mongodb`, o script abaixo copia os
+documentos de todas as coleções da base `stum`, preservando os identificadores
+e sem apagar a origem. Primeiro confira a prévia:
+
+```powershell
+node --env-file=.env scripts/migrar-dados-stum-mongodb.mjs
+```
+
+Execute a cópia depois de conferir a prévia:
+
+```powershell
+node --env-file=.env scripts/migrar-dados-stum-mongodb.mjs --apply
+```
+
 ## Pedidos e biblioteca
 
 As rotas abaixo exigem autenticação com `Authorization: Bearer <token>`.

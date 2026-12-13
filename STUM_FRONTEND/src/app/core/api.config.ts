@@ -1,1 +1,3 @@
-export const API_URL = 'https://stum-backend.onrender.com';
+import { environment } from '../../environments/environment';
+
+export const API_URL = environment.apiUrl;
