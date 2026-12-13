@@ -1,0 +1,1 @@
+export const API_URL = 'https://stum-backend.onrender.com';
