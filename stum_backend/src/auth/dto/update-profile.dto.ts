@@ -1,3 +1,4 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import {
   IsOptional,
@@ -8,6 +9,7 @@ import {
 } from 'class-validator';
 
 export class UpdateProfileDto {
+  @ApiPropertyOptional({ example: 'Ana Silva' })
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsOptional()
   @IsString()
@@ -15,6 +17,7 @@ export class UpdateProfileDto {
   @MaxLength(80)
   nome?: string;
 
+  @ApiPropertyOptional({ example: 'assets/perfil/foto.png' })
   @IsOptional()
   @IsString()
   @MaxLength(70_000)

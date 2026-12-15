@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger';
 import {
   ArrayMaxSize,
   ArrayMinSize,
@@ -8,6 +9,7 @@ import {
 } from 'class-validator';
 
 export class CreateOrderDto {
+  @ApiProperty({ type: [String], example: ['64f1a2b3c4d5e6f7890a1234'] })
   @IsArray()
   @ArrayMinSize(1)
   @ArrayMaxSize(50)
@@ -18,6 +20,7 @@ export class CreateOrderDto {
   })
   produtoIds: string[];
 
+  @ApiProperty({ enum: ['pix', 'cartao'], example: 'pix' })
   @IsIn(['pix', 'cartao'])
   metodoPagamento: 'pix' | 'cartao';
 }

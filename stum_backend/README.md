@@ -89,6 +89,17 @@ separadamente no serviço do Render. As contas ficam no banco apontado pelo
 backend que recebeu o cadastro. O cadastro público cria contas comuns, não
 administradores.
 
+## Testar a API localmente
+
+Com o MongoDB local em execução, configure no `.env`:
+
+```env
+MONGODB_URI=mongodb://127.0.0.1:27017/stum_mongodb
+```
+
+Inicie o backend com `npm run start:dev` e abra a documentação interativa do
+Swagger em `http://localhost:3000/api/docs`.
+
 ## Migrar dados de `stum` para `stum_mongodb`
 
 Se o banco configurado em `.env` for `stum_mongodb`, o script abaixo copia os

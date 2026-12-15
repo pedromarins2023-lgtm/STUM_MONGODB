@@ -1,3 +1,4 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import {
   ArrayMaxSize,
@@ -23,23 +24,30 @@ const limpar = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() : value;
 
 export class CreateProductDto {
+  @ApiProperty({ example: 'Jogo de exemplo' })
   @Transform(limpar)
   @IsString()
   @IsNotEmpty()
   @MaxLength(120)
   nome: string;
 
+  @ApiProperty({ example: 59.9, minimum: 0, maximum: 100000 })
   @IsNumber({ maxDecimalPlaces: 2 })
   @Min(0)
   @Max(100000)
   preco: number;
 
+  @ApiProperty({ example: 'assets/jogos/capa.png' })
   @Transform(limpar)
   @IsString()
   @MaxLength(500)
   @Matches(IMAGEM_VALIDA, { message: MENSAGEM_IMAGEM })
   imagem: string;
 
+  @ApiPropertyOptional({
+    type: [String],
+    example: ['assets/jogos/capa.png'],
+  })
   @IsOptional()
   @IsArray()
   @ArrayMaxSize(30)
@@ -47,6 +55,7 @@ export class CreateProductDto {
   @Matches(IMAGEM_VALIDA, { each: true, message: MENSAGEM_IMAGEM })
   imagens?: string[];
 
+  @ApiPropertyOptional({ type: [String], example: ['Aventura', 'Ação'] })
   @IsOptional()
   @IsArray()
   @ArrayMaxSize(10)
@@ -54,17 +63,20 @@ export class CreateProductDto {
   @MaxLength(40, { each: true })
   tags?: string[];
 
+  @ApiPropertyOptional({ example: 'Uma breve descrição do jogo.' })
   @IsOptional()
   @Transform(limpar)
   @IsString()
   @MaxLength(2000)
   descricao?: string;
 
+  @ApiPropertyOptional({ example: 'https://example.com/trailer' })
   @IsOptional()
   @Transform(limpar)
   @IsUrl({ protocols: ['http', 'https'], require_protocol: true })
   trailerUrl?: string;
 
+  @ApiPropertyOptional({ example: 123456 })
   @IsOptional()
   @IsInt()
   @Min(1)
